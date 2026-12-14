@@ -1,0 +1,76 @@
+
+/*
+ * Dark theme. The app is written with Tailwind's light palette, so dark mode
+ * re-maps the neutral scale (inverted) and tints the status hues instead of
+ * touching every component. Toggled by the `dark` class on <html>.
+ */
+.dark {
+  color-scheme: dark;
+  --surface: #1a1a1d;
+  --color-canvas: #151517;
+  --color-sidebar: #101012;
+
+  --color-slate-50: #1c1c1f;
+  --color-slate-100: #232327;
+  --color-slate-200: #2c2c31;
+  --color-slate-300: #3b3b42;
+  --color-slate-400: #74747d;
+  --color-slate-500: #92929b;
+  --color-slate-600: #abaab3;
+  --color-slate-700: #c6c6cc;
+  --color-slate-800: #e3e3e7;
+  --color-slate-900: #f4f4f5;
+  --color-slate-950: #ffffff;
+
+  --shadow-card: none;
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-lg: var(--shadow-pop);
+  --shadow-xl: var(--shadow-pop);
+  
+  --color-red-50: color-mix(in oklab, var(--color-red-500) 9%, #1a1a1d);
+  --color-red-100: color-mix(in oklab, var(--color-red-500) 15%, #1a1a1d);
+  --color-red-200: color-mix(in oklab, var(--color-red-500) 27%, #1a1a1d);
+  --color-amber-50: color-mix(in oklab, var(--color-amber-500) 9%, #1a1a1d);
+  --color-amber-100: color-mix(in oklab, var(--color-amber-500) 15%, #1a1a1d);
+  --color-amber-200: color-mix(in oklab, var(--color-amber-500) 27%, #1a1a1d);
+  --color-emerald-50: color-mix(in oklab, var(--color-emerald-500) 9%, #1a1a1d);
+  --color-emerald-100: color-mix(in oklab, var(--color-emerald-500) 15%, #1a1a1d);
+  --color-emerald-200: color-mix(in oklab, var(--color-emerald-500) 27%, #1a1a1d);
+  --color-sky-50: color-mix(in oklab, var(--color-sky-500) 9%, #1a1a1d);
+  --color-sky-100: color-mix(in oklab, var(--color-sky-500) 15%, #1a1a1d);
+  --color-sky-200: color-mix(in oklab, var(--color-sky-500) 27%, #1a1a1d);
+  --color-cyan-50: color-mix(in oklab, var(--color-cyan-500) 9%, #1a1a1d);
+  --color-cyan-100: color-mix(in oklab, var(--color-cyan-500) 15%, #1a1a1d);
+  --color-cyan-200: color-mix(in oklab, var(--color-cyan-500) 27%, #1a1a1d);
+  --color-indigo-50: color-mix(in oklab, var(--color-indigo-500) 9%, #1a1a1d);
+  --color-indigo-100: color-mix(in oklab, var(--color-indigo-500) 15%, #1a1a1d);
+  --color-indigo-200: color-mix(in oklab, var(--color-indigo-500) 27%, #1a1a1d);
+  --color-violet-50: color-mix(in oklab, var(--color-violet-500) 9%, #1a1a1d);
+  --color-violet-100: color-mix(in oklab, var(--color-violet-500) 15%, #1a1a1d);
+  --color-violet-200: color-mix(in oklab, var(--color-violet-500) 27%, #1a1a1d);
+  --color-blue-50: color-mix(in oklab, var(--color-blue-500) 12%, #1a1a1d);
+  --color-blue-100: color-mix(in oklab, var(--color-blue-500) 18%, #1a1a1d);
+  --color-blue-200: color-mix(in oklab, var(--color-blue-500) 30%, #1a1a1d);
+}
+
+.dark body { background-color: var(--color-canvas); }
+.dark *:hover { scrollbar-color: var(--color-slate-300) transparent; }
+.dark .bg-white { background-color: var(--surface); }
+.dark [class*="bg-white/7"],
+.dark [class*="bg-white/8"],
+.dark [class*="bg-white/9"] { background-color: color-mix(in srgb, var(--surface) 80%, transparent); }
+.dark [class*="bg-slate-900/"] { background-color: rgb(0 0 0 / 0.6); }
+.dark input, .dark select, .dark textarea { color-scheme: dark; }
+.dark input::placeholder, .dark textarea::placeholder { color: var(--color-slate-400); }
+.dark ::selection { background-color: rgb(238 132 32 / 0.4); color: #fff; }
+.dark .skip-link { color: #fff; }
+
+.dark .text-red-600, .dark .text-red-700, .dark .text-red-800, .dark .text-red-900 { color: color-mix(in oklab, var(--color-red-400) 88%, white); }
+.dark .text-amber-600, .dark .text-amber-700, .dark .text-amber-800, .dark .text-amber-900 { color: color-mix(in oklab, var(--color-amber-400) 88%, white); }
+.dark .text-emerald-600, .dark .text-emerald-700, .dark .text-emerald-800, .dark .text-emerald-900 { color: color-mix(in oklab, var(--color-emerald-400) 88%, white); }
+.dark .text-sky-600, .dark .text-sky-700, .dark .text-sky-800, .dark .text-sky-900 { color: color-mix(in oklab, var(--color-sky-400) 88%, white); }
+.dark .text-cyan-600, .dark .text-cyan-700, .dark .text-cyan-800, .dark .text-cyan-900 { color: color-mix(in oklab, var(--color-cyan-400) 88%, white); }
+.dark .text-indigo-600, .dark .text-indigo-700, .dark .text-indigo-800, .dark .text-indigo-900 { color: color-mix(in oklab, var(--color-indigo-400) 88%, white); }
+.dark .text-violet-600, .dark .text-violet-700, .dark .text-violet-800, .dark .text-violet-900 { color: color-mix(in oklab, var(--color-violet-400) 88%, white); }
+.dark .text-blue-600, .dark .text-blue-700, .dark .text-blue-800, .dark .text-blue-900 { color: color-mix(in oklab, var(--color-blue-400) 88%, white); }
+.dark .ring-white { --tw-ring-color: var(--surface); }

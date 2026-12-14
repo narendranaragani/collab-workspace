@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#5b4de6" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("collab.theme") || "system";
+          var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Collab Workspace - plan projects, manage tasks on kanban boards and collaborate with your team in real time."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Collab Workspace" />
+    <meta
+      property="og:description"
+      content="Plan projects, manage tasks and collaborate with your team in real time."
+    />
+    <title>Collab Workspace</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Collab Workspace requires JavaScript to run. Please enable it and reload.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

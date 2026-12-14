@@ -132,7 +132,13 @@ export function WorkspaceMembersSection({
               className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 py-3.5 text-sm"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <Avatar name={member.name} email={member.email} size="md" />
+                <Avatar
+                  name={member.name}
+                  email={member.email}
+                  src={member.avatarUrl}
+                  gravatar
+                  size="md"
+                />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="font-medium text-slate-900 truncate">

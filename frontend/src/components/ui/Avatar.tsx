@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { colorFor } from '../../lib/projectColor';
 import { getInitials } from '../../utils/userDisplay';
 
@@ -10,7 +11,24 @@ interface AvatarProps {
   ring?: boolean;
   /** Profile picture URL (e.g. from Google); falls back to initials. */
   src?: string;
+  /** When no `src` is given, try the Gravatar linked to `email` before falling back to initials. */
+  gravatar?: boolean;
 }
+
+const gravatarCache = new Map<string, string>();
+
+const gravatarUrl = async (email: string): Promise<string | null> => {
+  const key = email.trim().toLowerCase();
+  if (!key || !globalThis.crypto?.subtle) return null;
+  const cached = gravatarCache.get(key);
+  if (cached) return cached;
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
+  const hash = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+  // d=404 -> no image when the email has no Gravatar, so we can show initials instead
+  const url = `https://www.gravatar.com/avatar/${hash}?s=96&d=404`;
+  gravatarCache.set(key, url);
+  return url;
+};
 
 const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
   xs: 'w-6 h-6 text-[10px]',
@@ -19,11 +37,29 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
   lg: 'w-11 h-11 text-sm',
 };
 
-export function Avatar({ name, email, size = 'sm', ring = false, src }: AvatarProps) {
-  if (src) {
+export function Avatar({ name, email, size = 'sm', ring = false, src, gravatar = false }: AvatarProps) {
+  const [grav, setGrav] = useState<{ email: string; url: string | null } | null>(null);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (src || !gravatar || !email) return;
+    let cancelled = false;
+    void gravatarUrl(email).then((url) => {
+      if (!cancelled) setGrav({ email, url });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [src, gravatar, email]);
+
+  const candidate = src ?? (gravatar && grav && grav.email === email ? grav.url : null);
+  const imageSrc = candidate && candidate !== failedUrl ? candidate : null;
+
+  if (imageSrc) {
     return (
       <img
-        src={src}
+        src={imageSrc}
+        onError={() => setFailedUrl(imageSrc)}
         alt={name || email || 'User'}
         title={name || email || 'User'}
         referrerPolicy="no-referrer"

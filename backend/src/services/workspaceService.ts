@@ -25,6 +25,7 @@ export interface WorkspaceMemberDto {
   user: string;
   name?: string;
   email?: string;
+  avatarUrl?: string;
   role: WorkspaceRole;
 }
 
@@ -47,6 +48,7 @@ interface PopulatedMemberUser {
   _id: Types.ObjectId;
   name: string;
   email: string;
+  avatarUrl?: string;
 }
 
 type WorkspaceRecord = {
@@ -79,6 +81,7 @@ export const toWorkspaceDto = (workspace: WorkspaceRecord): WorkspaceDto => ({
         user: member.user._id.toString(),
         name: member.user.name,
         email: member.user.email,
+        ...(member.user.avatarUrl ? { avatarUrl: member.user.avatarUrl } : {}),
         role: member.role,
       };
     }
@@ -152,7 +155,7 @@ export const getWorkspaceById = async (
   userId: string
 ): Promise<WorkspaceDto> => {
   const { workspace } = await requireWorkspaceAccess(workspaceId, userId);
-  await workspace.populate('members.user', 'name email');
+  await workspace.populate('members.user', 'name email avatarUrl');
   return toWorkspaceDto(workspace);
 };
 
@@ -186,7 +189,7 @@ export const updateWorkspace = async (
       session,
     });
 
-    await workspace.populate('members.user', 'name email');
+    await workspace.populate('members.user', 'name email avatarUrl');
     return {
       workspaceDto: toWorkspaceDto(workspace),
       activity: recordedActivity,
@@ -268,7 +271,7 @@ export const removeWorkspaceMember = async (
       session,
     });
 
-    await workspace.populate('members.user', 'name email');
+    await workspace.populate('members.user', 'name email avatarUrl');
     return {
       workspaceDto: toWorkspaceDto(workspace),
       activity: recordedActivity,
@@ -327,7 +330,7 @@ export const updateWorkspaceMemberRole = async (
       session,
     });
 
-    await workspace.populate('members.user', 'name email');
+    await workspace.populate('members.user', 'name email avatarUrl');
     return {
       workspaceDto: toWorkspaceDto(workspace),
       activity: recordedActivity,

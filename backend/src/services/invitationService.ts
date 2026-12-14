@@ -300,7 +300,7 @@ const performAcceptInvitation = async (
       session,
     });
 
-    await workspace.populate('members.user', 'name email');
+    await workspace.populate('members.user', 'name email avatarUrl');
     return {
       workspaceDto: toWorkspaceDto(workspace),
       activity: recordedActivity,

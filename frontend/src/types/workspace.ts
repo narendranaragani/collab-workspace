@@ -6,6 +6,7 @@ export interface WorkspaceMember {
   user: string;
   name?: string;
   email?: string;
+  avatarUrl?: string;
   role: WorkspaceRole;
 }
 

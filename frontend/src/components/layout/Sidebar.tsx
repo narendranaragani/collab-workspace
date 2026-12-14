@@ -167,7 +167,13 @@ export function Sidebar({
                   onClick={onNavigate}
                   className="flex items-center gap-3 rounded-xl border border-slate-200 px-3 py-2 transition-colors hover:bg-slate-50"
                 >
-                  <Avatar name={member.name} email={member.email} size="md" />
+                  <Avatar
+                    name={member.name}
+                    email={member.email}
+                    src={member.avatarUrl}
+                    gravatar
+                    size="md"
+                  />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold text-slate-900">
                       {member.name ?? member.email ?? 'Member'}

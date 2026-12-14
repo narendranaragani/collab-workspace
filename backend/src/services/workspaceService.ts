@@ -125,6 +125,7 @@ export const createWorkspace = async (
       session,
     });
 
+    await workspace.populate('members.user', 'name email avatarUrl');
     return toWorkspaceDto(workspace);
   });
 };
@@ -140,6 +141,7 @@ export const getUserWorkspaces = async (
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
+      .populate('members.user', 'name email avatarUrl')
       .lean(),
     Workspace.countDocuments({ 'members.user': userId }),
   ]);

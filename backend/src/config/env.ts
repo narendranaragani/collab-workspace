@@ -48,7 +48,7 @@ export const env: EnvConfig = {
   NODE_ENV: nodeEnv,
   CLIENT_URL: clientUrl,
   ALLOWED_ORIGINS: Array.from(new Set([clientUrl, ...extraOrigins])),
-  MONGODB_URI: process.env.MONGODB_URI ?? '',
+  MONGODB_URI: (process.env.MONGODB_URI ?? '').trim().replace(/^(["'])(.*)\1$/, '$2').trim(),
   JWT_SECRET: process.env.JWT_SECRET ?? '',
   JWT_EXPIRES_IN: (process.env.JWT_EXPIRES_IN ?? '7d') as SignOptions['expiresIn'],
   GOOGLE_CLIENT_ID: (process.env.GOOGLE_CLIENT_ID ?? '').trim(),

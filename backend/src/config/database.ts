@@ -48,7 +48,38 @@ const formatDatabaseError = (error: unknown): Error => {
     );
   }
 
+  if (rawMessage.toLowerCase().includes('invalid connection string')) {
+    return new Error(`${rawMessage}. ${describeUriProblem(env.MONGODB_URI)}`);
+  }
+
   return error instanceof Error ? error : new Error(rawMessage);
+};
+
+/** Explains why a URI is malformed without revealing the password. */
+const describeUriProblem = (uri: string): string => {
+  const match = /^(mongodb(?:\+srv)?):\/\/(.*)$/.exec(uri);
+  if (!match) {
+    return 'The value must start with mongodb+srv:// (check for quotes, spaces or a pasted "MONGODB_URI=" prefix).';
+  }
+  const rest = match[2];
+  const at = rest.lastIndexOf('@');
+  if (at === -1) {
+    return 'No "@" found: the format is mongodb+srv://USER:PASSWORD@HOST/DB.';
+  }
+  const credentials = rest.slice(0, at);
+  const hostPart = rest.slice(at + 1);
+  const password = credentials.slice(credentials.indexOf(':') + 1);
+  if (/[@/?#\s]/.test(password) || /%(?![0-9A-Fa-f]{2})/.test(password)) {
+    return 'The password contains characters that must be URL-encoded (@ / ? # space %). Use a letters-and-numbers password or encode it.';
+  }
+  if (/\s/.test(uri)) {
+    return 'The value contains whitespace or a line break.';
+  }
+  const host = hostPart.split(/[/?]/)[0];
+  if (!host || !host.includes('.')) {
+    return `The host looks wrong (got "${host}"). Expected something like cluster0.xxxxx.mongodb.net.`;
+  }
+  return `Host "${host}" looks fine; check the user/password section and the ?options part.`;
 };
 
 export const connectDatabase = async (): Promise<void> => {
